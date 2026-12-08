@@ -1,7 +1,9 @@
 // Widget reusable untuk menampilkan poster film dan kartu item film di daftar.
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+
 import '../models/film.dart';
 import '../utils/film_helper.dart';
 import 'chip_filter.dart';
@@ -211,7 +213,9 @@ class KartuFilm extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      film.catatan.isEmpty ? 'Belum ada catatan.' : film.catatan,
+                      film.catatan.isEmpty
+                          ? 'Belum ada catatan.'
+                          : film.catatan,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(

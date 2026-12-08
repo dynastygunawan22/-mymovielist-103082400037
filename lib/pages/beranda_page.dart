@@ -164,10 +164,14 @@ class BerandaPage extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  'Film Terbaru',
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
+                Expanded(
+                  child: Text(
+                    'Film Terbaru',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 TextButton(
@@ -414,11 +418,12 @@ class _KartuFilmHorizontal extends StatelessWidget {
                               fontSize: 12.5,
                             ),
                           ),
-                          const Spacer(),
-                          Flexible(
+                          const SizedBox(width: 6),
+                          Expanded(
                             child: Text(
                               formatTanggal(film.tglTonton),
                               maxLines: 1,
+                              textAlign: TextAlign.end,
                               overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.labelSmall?.copyWith(
                                 color: theme.colorScheme.onSurfaceVariant,

@@ -1,6 +1,7 @@
 // Widget reusable untuk chip filter genre reaktif (Obx) dan badge genre berwarna.
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../controllers/film_controller.dart';
 import '../utils/film_helper.dart';
 

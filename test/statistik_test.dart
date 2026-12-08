@@ -118,15 +118,21 @@ void main() {
       expect(favorit[1].rating >= favorit[2].rating, isTrue);
     });
 
-    test('mengembalikan list kosong jika tidak ada film mencapai minRating', () {
-      final favorit = filterFavorit(sampleFilms, 9.8);
-      expect(favorit, isEmpty);
-    });
+    test(
+      'mengembalikan list kosong jika tidak ada film mencapai minRating',
+      () {
+        final favorit = filterFavorit(sampleFilms, 9.8);
+        expect(favorit, isEmpty);
+      },
+    );
 
-    test('menyertakan film dengan rating tepat sama dengan batas minRating', () {
-      final favorit = filterFavorit(sampleFilms, 9.0);
-      expect(favorit.length, 2);
-      expect(favorit.last.rating, 9.0);
-    });
+    test(
+      'menyertakan film dengan rating tepat sama dengan batas minRating',
+      () {
+        final favorit = filterFavorit(sampleFilms, 9.0);
+        expect(favorit.length, 2);
+        expect(favorit.last.rating, 9.0);
+      },
+    );
   });
 }

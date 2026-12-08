@@ -461,7 +461,7 @@ class _DialogTambahFilmState extends State<_DialogTambahFilm> {
         'Judul film wajib diisi minimal 2 karakter.',
         backgroundColor: Colors.red.shade700,
         colorText: Colors.white,
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         margin: const EdgeInsets.all(12),
       );
       return;
@@ -485,7 +485,7 @@ class _DialogTambahFilmState extends State<_DialogTambahFilm> {
     });
 
     _sedangSimpan.value = false;
-    Get.back();
+    Get.back(closeOverlays: true);
     Get.snackbar(
       'Berhasil Ditambahkan',
       'Film "${filmBaru.judul}" berhasil masuk ke daftar.',
@@ -501,6 +501,7 @@ class _DialogTambahFilmState extends State<_DialogTambahFilm> {
     final theme = Theme.of(context);
 
     return AlertDialog(
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       title: const Text(
         'Tambah Film Baru',
         style: TextStyle(fontWeight: FontWeight.w700),
@@ -537,6 +538,7 @@ class _DialogTambahFilmState extends State<_DialogTambahFilm> {
               Obx(
                 () => DropdownButtonFormField<String>(
                   initialValue: _genreDipilih.value,
+                  isExpanded: true,
                   decoration: const InputDecoration(
                     labelText: 'Genre',
                     prefixIcon: Icon(Icons.category_outlined),
@@ -565,29 +567,27 @@ class _DialogTambahFilmState extends State<_DialogTambahFilm> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          'Rating',
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
+                        Expanded(
+                          child: Text(
+                            'Rating',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
-                        Row(
-                          children: [
-                            const Icon(
-                              Icons.star_rounded,
-                              color: Colors.amber,
-                              size: 18,
-                            ),
-                            const SizedBox(width: 4),
-                            Text(
-                              '${_ratingDipilih.value.toStringAsFixed(1)} / 10.0',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
+                        const SizedBox(width: 8),
+                        const Icon(
+                          Icons.star_rounded,
+                          color: Colors.amber,
+                          size: 18,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          '${_ratingDipilih.value.toStringAsFixed(1)}/10',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
                       ],
                     ),
@@ -616,9 +616,15 @@ class _DialogTambahFilmState extends State<_DialogTambahFilm> {
                       border: OutlineInputBorder(),
                     ),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(formatTanggal(_tglTonton.value)),
+                        Expanded(
+                          child: Text(
+                            formatTanggal(_tglTonton.value),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
                         const Icon(Icons.edit_calendar_rounded, size: 18),
                       ],
                     ),
@@ -645,7 +651,9 @@ class _DialogTambahFilmState extends State<_DialogTambahFilm> {
       actions: [
         Obx(
           () => TextButton(
-            onPressed: _sedangSimpan.value ? null : () => Get.back(),
+            onPressed: _sedangSimpan.value
+                ? null
+                : () => Get.back(closeOverlays: true),
             child: const Text('BATAL'),
           ),
         ),

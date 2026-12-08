@@ -1,6 +1,7 @@
 // Controller GetX utama untuk mengelola data film, filter, pencarian, pengurutan, tema, dan profil.
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
 import '../models/film.dart';
 import '../utils/statistik.dart';
 
@@ -35,8 +36,7 @@ class FilmController extends GetxController {
         genre: 'Sci-Fi',
         rating: 9.5,
         tglTonton: DateTime(2026, 11, 28),
-        catatan:
-            'Cerita perjalanan luar angkasa dan hubungan ayah-anak terasa sangat emosional. Scoring Hans Zimmer juara.',
+        catatan: 'Cerita perjalanan luar angkasa dan hubungan ayah-anak terasa sangat emosional. Scoring Hans Zimmer juara.',
       ),
       Film(
         id: 'film-2',
@@ -44,8 +44,7 @@ class FilmController extends GetxController {
         genre: 'Sci-Fi',
         rating: 9.0,
         tglTonton: DateTime(2026, 11, 22),
-        catatan:
-            'Sinematografi gurun Arrakis megah sekali, alur politik dan aksinya jauh lebih intens dibanding bagian pertama.',
+        catatan: 'Sinematografi gurun Arrakis megah sekali, alur politik dan aksinya jauh lebih intens dibanding bagian pertama.',
       ),
       Film(
         id: 'film-3',
@@ -53,8 +52,7 @@ class FilmController extends GetxController {
         genre: 'Action',
         rating: 8.5,
         tglTonton: DateTime(2026, 11, 15),
-        catatan:
-            'Nuansa detektif noir Gotham terasa gelap dan realistis, adegan kejar-kejaran Batmobile sangat keren.',
+        catatan: 'Nuansa detektif noir Gotham terasa gelap dan realistis, adegan kejar-kejaran Batmobile sangat keren.',
       ),
       Film(
         id: 'film-4',
@@ -62,8 +60,7 @@ class FilmController extends GetxController {
         genre: 'Drama',
         rating: 8.5,
         tglTonton: DateTime(2026, 11, 8),
-        catatan:
-            'Visual penuh warna, musiknya enak didengar ulang, dan ending-nya realistis sekaligus menyentuh.',
+        catatan: 'Visual penuh warna, musiknya enak didengar ulang, dan ending-nya realistis sekaligus menyentuh.',
       ),
       Film(
         id: 'film-5',
@@ -71,8 +68,7 @@ class FilmController extends GetxController {
         genre: 'Comedy',
         rating: 8.0,
         tglTonton: DateTime(2026, 10, 30),
-        catatan:
-            'Komedi lokal yang segar dari awal sampai akhir, chemistry keempat pemeran utamanya cocok banget.',
+        catatan: 'Komedi lokal yang segar dari awal sampai akhir, chemistry keempat pemeran utamanya cocok banget.',
       ),
       Film(
         id: 'film-6',
@@ -80,8 +76,7 @@ class FilmController extends GetxController {
         genre: 'Horror',
         rating: 7.5,
         tglTonton: DateTime(2026, 10, 19),
-        catatan:
-            'Latar rumah susun tua bikin suasana makin mencekam, terutama adegan malam hari saat listrik padam.',
+        catatan: 'Latar rumah susun tua bikin suasana makin mencekam, terutama adegan malam hari saat listrik padam.',
       ),
     ]);
   }

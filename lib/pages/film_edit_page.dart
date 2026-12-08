@@ -63,7 +63,7 @@ class _FilmEditPageState extends State<FilmEditPage> {
         'Judul film wajib diisi minimal 2 karakter.',
         backgroundColor: Colors.red.shade700,
         colorText: Colors.white,
-        snackPosition: SnackPosition.BOTTOM,
+        snackPosition: SnackPosition.TOP,
         margin: const EdgeInsets.all(12),
       );
       return;
@@ -86,7 +86,7 @@ class _FilmEditPageState extends State<FilmEditPage> {
     });
 
     _sedangSimpan.value = false;
-    Get.back();
+    Get.back(closeOverlays: true);
     Get.snackbar(
       'Film Diperbarui',
       'Perubahan pada "${filmDiperbarui.judul}" berhasil disimpan.',
@@ -166,29 +166,27 @@ class _FilmEditPageState extends State<FilmEditPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(
-                            'Rating',
-                            style: theme.textTheme.bodyMedium?.copyWith(
-                              fontWeight: FontWeight.w600,
+                          Expanded(
+                            child: Text(
+                              'Rating',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
-                          Row(
-                            children: [
-                              const Icon(
-                                Icons.star_rounded,
-                                color: Colors.amber,
-                                size: 18,
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                '${_ratingDipilih.value.toStringAsFixed(1)} / 10.0',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                            ],
+                          const SizedBox(width: 8),
+                          const Icon(
+                            Icons.star_rounded,
+                            color: Colors.amber,
+                            size: 18,
+                          ),
+                          const SizedBox(width: 4),
+                          Text(
+                            '${_ratingDipilih.value.toStringAsFixed(1)}/10',
+                            style: const TextStyle(fontWeight: FontWeight.w700),
                           ),
                         ],
                       ),
@@ -216,9 +214,15 @@ class _FilmEditPageState extends State<FilmEditPage> {
                         border: OutlineInputBorder(),
                       ),
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(formatTanggal(_tglTonton.value)),
+                          Expanded(
+                            child: Text(
+                              formatTanggal(_tglTonton.value),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
                           const Icon(Icons.edit_calendar_rounded, size: 18),
                         ],
                       ),
